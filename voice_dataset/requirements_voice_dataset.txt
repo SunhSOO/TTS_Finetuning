@@ -1,0 +1,8 @@
+# 데이터셋 구축 스크립트용 의존성
+# (VoxCPM2 본체 의존성은 프로젝트 루트 pyproject.toml 로 이미 설치되어 있다고 가정)
+pandas
+tqdm
+soundfile
+librosa
+numpy
+scipy

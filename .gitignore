@@ -1,7 +1,66 @@
-launch.json
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+voxcpm.egg-info/
+.eggs/
+build/
+dist/
+*.so
+
+# ---- 가상환경 ----
 .venv/
-__pycache__
-voxcpm.egg-info
+venv/
+env/
+
+# ---- IDE / OS ----
+.vscode/
+launch.json
+.idea/
 .DS_Store
-./pretrained_models/
+Thumbs.db
+
+# ---- Claude Code 하니스 아티팩트 ----
+.claude/
+
+# ---- 사전학습 모델 (용량 큼, 직접 다운로드) ----
+pretrained_models/
+*.safetensors
+*.pth
+*.ckpt
+
+# ---- 학습 산출물 ----
+checkpoints/
+logs/
+runs/
+*.log
 app_local.py
+
+# ============================================================
+# voice_dataset : 입력(mp3)·스크립트·문장은 올리고, 생성물은 제외
+# ============================================================
+# 합성 결과 오디오 (재생성 가능)
+voice_dataset/generated/wavs_raw/
+voice_dataset/generated/wavs_converted/
+voice_dataset/generated/metadata.csv
+
+# 전처리/후보 오디오 (reference_speaker.mp3 로부터 재생성 가능)
+voice_dataset/reference/*.wav
+voice_dataset/reference/candidates/
+
+# 검수 분류 결과 (오디오 복사본)
+voice_dataset/review/accepted/
+voice_dataset/review/borderline/
+voice_dataset/review/rejected/
+voice_dataset/review/review_sheet.csv
+voice_dataset/review/README_review.md
+
+# manifest (검수 후 생성)
+voice_dataset/manifest/*.jsonl
+voice_dataset/manifest/dataset_stats.json
+
+# 일반 오디오 (혹시 모를 대용량) — 단 입력 mp3 와 upstream examples 는 예외로 유지
+*.wav
+!examples/**/*.wav
+!voice_dataset/reference/reference_speaker.mp3

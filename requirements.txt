@@ -1,0 +1,52 @@
+# =============================================================
+# VoxCPM2 파인튜닝 + 음성 데이터셋 구축 의존성
+# =============================================================
+#
+# [설치 순서]
+#   1) 먼저 CUDA 버전에 맞는 PyTorch 를 설치하세요 (아래 requirements 보다 우선):
+#        # CUDA 12.4 예시 (RTX 30/40 시리즈)
+#        pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+#        # CPU 전용이면:
+#        pip install torch torchaudio
+#   2) 그 다음 나머지 의존성:
+#        pip install -r requirements.txt
+#   3) voxcpm 패키지 설치(editable):
+#        pip install -e .
+#
+# [사전학습 모델] (git 에 포함 안 됨, 직접 다운로드)
+#        python -c "from huggingface_hub import snapshot_download; \
+#                   snapshot_download('openbmb/VoxCPM2', local_dir='./pretrained_models/VoxCPM2')"
+# -------------------------------------------------------------
+
+# ---- VoxCPM2 본체 ----
+torch>=2.5.0
+torchaudio>=2.5.0
+torchcodec
+transformers>=4.36.2
+einops
+gradio>=6,<7
+inflect
+addict
+wetext
+modelscope>=1.22.0
+datasets>=3,<4
+huggingface-hub
+pydantic
+tqdm
+simplejson
+sortedcontainers
+soundfile
+librosa
+matplotlib
+funasr
+spaces
+argbind
+safetensors
+
+# ---- 학습(파인튜닝) ----
+tensorboardX
+
+# ---- 음성 데이터셋 구축 스크립트 (voice_dataset/) ----
+pandas
+scipy
+numpy
